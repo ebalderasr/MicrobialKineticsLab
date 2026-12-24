@@ -951,39 +951,6 @@ a { color: inherit; }
   line-height: 1.45;
 }
 
-/* ================================================================
-   HEADER & FOOTER  –  HostCell brand identity, do not modify
-   ================================================================ */
-
-.hc-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: var(--hc-header-height);
-  z-index: 1001;
-  background: rgba(255, 255, 255, 0.97);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--border);
-  box-shadow: 0 1px 8px rgba(60, 64, 67, 0.08);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0 1.25rem;
-  overflow: hidden;
-}
-
-.hc-header-brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-  flex: 1 1 auto;
-  overflow: hidden;
-}
-
 .g-logo {
   width: 48px;
   height: 48px;
@@ -1004,146 +971,6 @@ a { color: inherit; }
   border-radius: 50%;
 }
 
-.hc-header-text {
-  min-width: 0;
-  flex: 1 1 auto;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-}
-
-.hc-title-line {
-  display: flex;
-  align-items: baseline;
-  gap: 0.65rem;
-  flex-wrap: wrap;
-  min-width: 0;
-}
-
-.hc-header-title {
-  margin: 0;
-  font-family: "Google Sans", "Roboto", sans-serif;
-  font-size: 1.08rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-}
-
-.hc-tagline {
-  margin: 0;
-  color: var(--text-secondary);
-  font-size: 0.83rem;
-  line-height: 1.2;
-}
-
-.hc-header-right {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex-shrink: 0;
-}
-
-.hc-suite-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.55rem 0.85rem;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #f5f9ff 0%, #e8f0fe 100%);
-  border: 1px solid #c5d9fb;
-  box-shadow: var(--shadow-sm);
-  text-decoration: none;
-  transition: transform 110ms ease, box-shadow 130ms ease, background 130ms ease;
-}
-
-.hc-suite-pill:hover {
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-md);
-  background: linear-gradient(135deg, #eef5ff 0%, #dcebff 100%);
-}
-
-.hc-suite-label {
-  font-size: 0.76rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  color: var(--g-blue);
-  text-transform: uppercase;
-}
-
-.hc-footer {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: var(--hc-footer-height);
-  background: rgba(248, 249, 250, 0.96);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-top: 1px solid #e0e0e0;
-  box-shadow: 0 -1px 8px rgba(60, 64, 67, 0.07);
-  z-index: 999;
-}
-
-.hc-footer-inner {
-  height: 100%;
-  padding: 0 1.6rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  font-family: "Roboto", "Google Sans", sans-serif;
-}
-
-.hc-footer-suite {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  min-width: 0;
-}
-
-.hc-footer-name {
-  font-size: 0.83rem;
-  font-weight: 700;
-  color: var(--g-blue);
-  white-space: nowrap;
-}
-
-.hc-footer-slogan {
-  font-size: 0.67rem;
-  color: var(--text-secondary);
-  white-space: nowrap;
-  font-style: italic;
-}
-
-.hc-footer-author {
-  font-size: 0.78rem;
-  color: var(--text-secondary);
-  white-space: nowrap;
-  margin-left: auto;
-}
-
-.hc-footer-github {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 0.44rem 1.05rem;
-  border-radius: 999px;
-  background: #1e2330;
-  color: #fff;
-  font-size: 0.78rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background 130ms ease, transform 110ms ease, box-shadow 130ms ease;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
-}
-
-.hc-footer-github:hover {
-  background: #2d3348;
-  transform: translateY(-1px);
-  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.25);
-}
-
 /* ── Responsive ─────────────────────────────────────────── */
 @media (max-width: 1100px) {
   .hero,
@@ -1161,18 +988,12 @@ a { color: inherit; }
 @media (max-width: 900px) {
   :root { --hc-header-height: 80px; }
 
-  .hc-header { padding: 0 1rem; }
-
   .g-logo {
     width: 40px;
     height: 40px;
     padding: 6px;
     gap: 4px;
   }
-
-  .hc-header-title { font-size: 0.98rem; }
-  .hc-tagline     { font-size: 0.76rem; }
-  .hc-suite-label { font-size: 0.72rem; }
 }
 
 @media (max-width: 720px) {
@@ -1206,33 +1027,11 @@ a { color: inherit; }
     --hc-footer-height: 76px;
   }
 
-  .hc-header { padding: 0 0.8rem; }
-
   .g-logo {
     width: 36px;
     height: 36px;
     padding: 5px;
   }
-
-  .hc-title-line {
-    align-items: flex-start;
-    gap: 0.2rem;
-    flex-direction: column;
-    flex-wrap: nowrap;
-  }
-
-  .hc-header-title { font-size: 0.9rem; }
-  .hc-tagline   { font-size: 0.72rem; }
-
-  .hc-footer-inner {
-    padding: 0.45rem 0.9rem;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 0.35rem 1rem;
-  }
-
-  .hc-footer-author { margin-left: 0; }
-  .hc-footer-github { margin-left: auto; }
 }
 
 /* ================================================================

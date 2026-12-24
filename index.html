@@ -10,29 +10,29 @@
   <link rel="stylesheet" href="./styles.css">
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
   <script src="https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js"></script>
+<meta name="theme-color" content="#1a73e8">
+<link rel="stylesheet" href="assets/brand/hostcell.css">
+<link rel="stylesheet" href="assets/brand/compat.css">
+<link rel="stylesheet" href="assets/brand/signature.css">
 </head>
-<body>
+<body class="hc-legacy">
+  <!-- hostcell:header -->
   <header class="hc-header">
     <div class="hc-header-brand">
-      <div class="g-logo">
-        <div class="g-dot" style="background:#4285F4"></div>
-        <div class="g-dot" style="background:#EA4335"></div>
-        <div class="g-dot" style="background:#FBBC05"></div>
-        <div class="g-dot" style="background:#34A853"></div>
+      <div class="hc-logo" aria-hidden="true">
+        <span class="hc-logo-glyph">MK</span>
       </div>
-      <div class="hc-header-text">
-        <div class="hc-title-line">
-          <span class="hc-header-title">Microbial Kinetics Lab</span>
-          <p class="hc-tagline">Cinética microbiana con exploración interactiva de modelos de crecimiento y modos de cultivo</p>
-        </div>
+      <div>
+        <h1>Microbial Kinetics Lab</h1>
+        <p class="brand-subtitle">Microbial growth models</p>
       </div>
     </div>
     <div class="hc-header-right">
-      <a class="hc-suite-pill" href="https://www.hostcell.app">
-        <span class="hc-suite-label">HostCell Lab Suite</span>
-      </a>
+      <button type="button" class="btn-md-text-sm" data-hc-dialog="hc-about">What is Microbial Kinetics Lab?</button>
+      <button type="button" class="btn-md-text-sm" data-hc-dialog="hc-how">How it works</button>
     </div>
   </header>
+<!-- /hostcell:header -->
 
   <div class="page-shell">
     <div class="app-layout">
@@ -816,22 +816,60 @@
 
   </div><!-- /page-shell -->
 
-  <footer class="hc-footer">
-    <div class="hc-footer-inner">
-      <div class="hc-footer-suite">
-        <span class="hc-footer-name">HostCell Lab Suite</span>
-        <span class="hc-footer-slogan">Where bioprocess intuition becomes visible</span>
+  <!-- hostcell:footer -->
+  <footer class="sig">
+    <div class="sig-inner">
+      <div class="sig-main">
+        <div>
+          <p class="sig-person">Emiliano Balderas Ramírez</p>
+          <p class="sig-role">Bioengineer · PhD candidate<br>Instituto de Biotecnología, UNAM</p>
+          <ul class="sig-social">
+            <li><a href="https://ebalderasr.github.io/ebalderasr/" target="_blank" rel="noopener noreferrer">Portfolio</a></li>
+            <li><a href="https://github.com/ebalderasr" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/emilianobalderas/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          </ul>
+        </div>
+        <div class="sig-stage" data-sig-pending aria-hidden="true"></div>
       </div>
-      <span class="hc-footer-author">Emiliano Balderas Ramírez</span>
-      <a class="hc-footer-github" href="https://github.com/ebalderasr/MicrobialKineticsLab">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-          <path d="M8 0C3.58 0 0 3.73 0 8.33c0 3.68 2.29 6.79 5.47 7.9.4.08.55-.18.55-.4 0-.2-.01-.86-.01-1.56-2.01.45-2.53-.51-2.69-.98-.09-.25-.48-.98-.81-1.18-.27-.15-.66-.53-.01-.54.61-.01 1.04.58 1.18.82.7 1.23 1.82.88 2.27.67.07-.53.27-.88.49-1.08-1.78-.21-3.64-.93-3.64-4.14 0-.91.31-1.66.82-2.25-.08-.21-.36-1.07.08-2.23 0 0 .67-.22 2.2.86a7.3 7.3 0 0 1 4 0c1.53-1.08 2.2-.86 2.2-.86.44 1.16.16 2.02.08 2.23.51.59.82 1.34.82 2.25 0 3.22-1.87 3.93-3.65 4.14.28.25.53.73.53 1.48 0 1.07-.01 1.93-.01 2.2 0 .22.15.49.55.4A8.34 8.34 0 0 0 16 8.33C16 3.73 12.42 0 8 0Z"></path>
-        </svg>
-        GitHub
-      </a>
+      <nav class="sig-links" aria-label="Related software and project links">
+        <ul>
+          <li><a href="https://hostcell.app/" target="_blank" rel="noopener noreferrer">HostCell Lab Suite</a></li>
+          <li><a href="https://ebalderasr.github.io/Clonalyzer-2/" target="_blank" rel="noopener noreferrer">Clonalyzer</a></li>
+          <li><a href="https://ebalderasr.github.io/ysi-processor/" target="_blank" rel="noopener noreferrer">YSI Processor</a></li>
+          <li><a href="https://ebalderasr.github.io/flowjo-sweetspot-web/" target="_blank" rel="noopener noreferrer">FlowJo Sweetspot</a></li>
+          <li><a href="https://ebalderasr.github.io/PulseGrowth/" target="_blank" rel="noopener noreferrer">PulseGrowth</a></li>
+          <li><a href="https://ebalderasr.github.io/CellSplit/" target="_blank" rel="noopener noreferrer">CellSplit</a></li>
+          <li><a href="https://ebalderasr.github.io/BioReact-Lite/" target="_blank" rel="noopener noreferrer">BioReact Lite</a></li>
+        </ul>
+        <ul>
+          <li>Microbial Kinetics Lab</li>
+          <li><a href="https://github.com/ebalderasr/MicrobialKineticsLab" target="_blank" rel="noopener noreferrer">Source code</a></li>
+          <li><a href="https://github.com/ebalderasr/MicrobialKineticsLab/issues" target="_blank" rel="noopener noreferrer">Report an issue</a></li>
+
+          <li class="sig-cite"><button type="button" aria-expanded="false" aria-controls="sig-citation" data-sig-cite>Cite</button></li>
+        </ul>
+      </nav>
+      <div id="sig-citation" class="sig-citation" hidden>
+        <p>Balderas Ramírez, E. <em>Microbial Kinetics Lab: Explore growth models and cultivation modes</em> [Computer software]. https://github.com/ebalderasr/MicrobialKineticsLab</p>
+        <button type="button" data-sig-copy>Copy</button>
+        <a href="CITATION.cff" download>CITATION.cff</a>
+      </div>
     </div>
   </footer>
+<!-- /hostcell:footer -->
 
   <script type="module" src="./app.js"></script>
+<script src="assets/brand/hostcell.js"></script>
+<script src="assets/brand/signature.js"></script>
+<script src="assets/brand/compat.js"></script>
+
+<dialog id="hc-about" class="md-modal intro-modal" aria-labelledby="hc-about-title">
+ <div class="md-modal-header"><h2 id="hc-about-title">Microbial Kinetics Lab</h2><button type="button" class="icon-btn" data-hc-close aria-label="Close">×</button></div>
+ <div class="md-modal-body"><p class="intro-lead">Microbial Kinetics Lab: Explore growth models and cultivation modes</p></div>
+ <div class="md-modal-footer"><button type="button" class="btn-md-outlined" data-hc-close>Close</button><button type="button" class="btn-md-primary" data-hc-dialog="hc-how">How it works</button></div></dialog>
+<dialog id="hc-how" class="md-modal intro-modal" aria-labelledby="hc-how-title">
+ <div class="md-modal-header"><h2 id="hc-how-title">Microbial Kinetics Lab · Method</h2><button type="button" class="icon-btn" data-hc-close aria-label="Close">×</button></div>
+ <div class="md-modal-body"><p>Microbial growth models</p></div>
+ <div class="md-modal-footer"><button type="button" class="btn-md-outlined" data-hc-close>Close</button></div></dialog>
 </body>
 </html>

@@ -1,0 +1,12 @@
+{
+  "name": "Microbial Kinetics Lab",
+  "subtitle": "Microbial growth models",
+  "repo": "MicrobialKineticsLab",
+  "citation": "Microbial Kinetics Lab: Explore growth models and cultivation modes",
+  "mark": "",
+  "animation": "pending",
+  "legacy_mark": true,
+  "header_extra": "",
+  "license": "",
+  "logo_html": "<span class=\"hc-logo-glyph\">MK</span>"
+}
