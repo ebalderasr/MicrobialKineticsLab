@@ -1,10 +1,12 @@
 {
   "name": "Microbial Kinetics Lab",
-  "subtitle": "Microbial growth models",
+  "subtitle": "Modelos de crecimiento",
   "repo": "MicrobialKineticsLab",
   "citation": "Microbial Kinetics Lab: Explore growth models and cultivation modes",
   "mark": "assets/brand/microbial-kinetics-mark.svg",
   "animation": "pending",
   "header_extra": "",
-  "license": ""
+  "license": "LICENSE",
+  "what": "Acerca de",
+  "how": "Cómo funciona"
 }

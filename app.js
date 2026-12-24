@@ -512,7 +512,7 @@ async function runSimulation() {
   if (nSteps > MAX_SIM_STEPS) {
     const minDt = (params.t_final / MAX_SIM_STEPS).toFixed(4);
     const el = document.getElementById("insight-text");
-    if (el) el.textContent = `Δt = ${params.dt} h genera ${nSteps.toLocaleString()} pasos — demasiado para el navegador. Aumenta Δt (mínimo recomendado: ${minDt} h).`;
+    if (el) el.textContent = `Δt = ${params.dt} h genera ${nSteps.toLocaleString()} pasos: demasiado para el navegador. Aumenta Δt (mínimo recomendado: ${minDt} h).`;
     setRuntimeStatus("Pyodide listo", true);
     return;
   }

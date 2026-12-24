@@ -17,6 +17,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/microbial-kinetics-favicon-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="assets/brand/microbial-kinetics-mark.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/microbial-kinetics-icon-180.png">
+<link rel="stylesheet" href="assets/brand/shell.css">
 </head>
 <body class="hc-legacy">
   <!-- hostcell:header -->
@@ -27,12 +28,13 @@
       </div>
       <div>
         <h1>Microbial Kinetics Lab</h1>
-        <p class="brand-subtitle">Microbial growth models</p>
+        <p class="brand-subtitle">Modelos de crecimiento</p>
       </div>
     </div>
     <div class="hc-header-right">
-      <button type="button" class="btn-md-text-sm" data-hc-dialog="hc-about">What is Microbial Kinetics Lab?</button>
-      <button type="button" class="btn-md-text-sm" data-hc-dialog="hc-how">How it works</button>
+      <div class="hc-header-controls"></div>
+      <div class="hc-header-help"><button type="button" class="btn-md-text-sm" data-hc-dialog="hc-about">Acerca de</button>
+      <button type="button" class="btn-md-text-sm" data-hc-dialog="hc-how">Cómo funciona</button></div>
     </div>
   </header>
 <!-- /hostcell:header -->
@@ -384,27 +386,27 @@
         <div class="metrics-strip">
           <div class="metric-pill">
             <span>X final</span>
-            <strong id="final-x">—</strong>
+            <strong id="final-x">N/A</strong>
           </div>
           <div class="metric-pill">
             <span>S final</span>
-            <strong id="final-s">—</strong>
+            <strong id="final-s">N/A</strong>
           </div>
           <div class="metric-pill">
             <span>P final</span>
-            <strong id="final-p">—</strong>
+            <strong id="final-p">N/A</strong>
           </div>
           <div class="metric-pill">
             <span>&mu; pico</span>
-            <strong id="peak-mu">—</strong>
+            <strong id="peak-mu">N/A</strong>
           </div>
           <div class="metric-pill">
             <span>Agotamiento</span>
-            <strong id="depletion-time">—</strong>
+            <strong id="depletion-time">N/A</strong>
           </div>
           <div class="metric-pill parameter-hidden" id="final-v-card">
             <span>V final</span>
-            <strong id="final-v">—</strong>
+            <strong id="final-v">N/A</strong>
           </div>
         </div>
 
@@ -436,7 +438,7 @@
           <div class="chart-card">
             <div class="chart-header">
               <h2>Evolución del volumen</h2>
-              <p>Constante en lote y quimiostato; creciente en lote alimentado.</p>
+              <p>Constante en lote y quimiostato. Creciente en lote alimentado.</p>
             </div>
             <div id="volume-plot" class="chart-plot chart-plot-sm"></div>
           </div>
@@ -458,11 +460,7 @@
         <div class="guide-banner-main">
           <span class="guide-kicker">Guía de interpretación</span>
           <h2 class="guide-title">De los principios biológicos a las ecuaciones que mueven la simulación</h2>
-          <p class="guide-copy">
-            Explora de dónde vienen las ecuaciones del modelo: qué significa μ,
-            cómo se construye un balance de masa para un biorreactor y qué representa
-            cada término en los balances de biomasa, sustrato, producto y volumen.
-          </p>
+          <p class="guide-copy">Consulta las tasas de crecimiento y los balances de biomasa, sustrato, producto y volumen.</p>
           <div class="guide-topics">
             <span class="guide-topic">Velocidad específica μ</span>
             <span class="guide-topic">Tasa de dilución D</span>
@@ -519,11 +517,7 @@
         <!-- ¿Qué es μ? -->
         <article class="teaching-card">
           <h3>¿Qué es μ, la velocidad específica de crecimiento?</h3>
-          <p>
-            <span class="inline-math">&mu;</span> tiene unidades de <span class="inline-math">h<sup>&minus;1</sup></span>. El calificativo <em>específica</em> significa que está normalizada por la biomasa presente: el producto <span class="inline-math">&mu; &middot; X</span> da la velocidad volumétrica real de producción de células
-            <span class="inline-equation">(<span class="frac frac-inline"><span class="top">g<sub>X</sub></span><span class="bottom">L &middot; h</span></span>)</span>.
-            Si duplicas la biomasa con la misma <span class="inline-math">&mu;</span>, el cultivo crece el doble de rápido en conjunto, pero cada célula trabaja igual.
-          </p>
+          <p>La tasa específica μ se expresa en h⁻¹. La velocidad de crecimiento del cultivo es μ · X.</p>
           <div class="concept-box">
             <strong class="inline-math">&mu;<sub>max</sub></strong> &mdash; velocidad máxima cuando el sustrato es abundante
             (<span class="inline-math">S &gg; K<sub>s</sub></span>).<br>
@@ -531,13 +525,7 @@
             <span class="inline-math">&mu; = &mu;<sub>max</sub> / 2</span>.
             Cuanto menor <span class="inline-math">K<sub>s</sub></span>, mayor afinidad del microorganismo por el sustrato.
           </div>
-          <p>
-            Monod captura la <em>saturación cinética</em>: a <span class="inline-math">S</span> bajo,
-            <span class="inline-equation">&mu; &asymp; <span class="frac frac-inline"><span class="top">&mu;<sub>max</sub></span><span class="bottom">K<sub>s</sub></span></span> &middot; S</span>
-            y el crecimiento es casi proporcional a <span class="inline-math">S</span>; a <span class="inline-math">S</span> alto,
-            <span class="inline-math">&mu; &rarr; &mu;<sub>max</sub></span> y añadir más sustrato no acelera el crecimiento.
-            Los modelos de Haldane e inhibición por producto extienden esta idea cuando el sustrato en exceso o el producto acumulado perjudican al microorganismo.
-          </p>
+          <p>Monod describe la saturación del crecimiento por sustrato. Haldane añade inhibición por exceso de sustrato.</p>
         </article>
 
         <!-- Balance de masa: principio general -->
@@ -549,20 +537,12 @@
           <div class="concept-box concept-box-equation">
             Acumulación = Entrada &minus; Salida + Generación por reacción
           </div>
+          <p>La acumulación es el cambio de C · V con el tiempo. En lote alimentado, el volumen también cambia.</p>
           <p>
-            <strong>Acumulación</strong> es
-            <span class="inline-equation"><span class="frac frac-inline"><span class="top">d(C &middot; V)</span><span class="bottom">dt</span></span></span>.
-            Cuando <span class="inline-math">V</span> es constante se simplifica a
-            <span class="inline-equation"><span class="frac frac-inline"><span class="top">dC</span><span class="bottom">dt</span></span></span>.
-            En lote alimentado <span class="inline-math">V</span> crece con el tiempo, por lo que expandir
-            <span class="inline-equation"><span class="frac frac-inline"><span class="top">d(C &middot; V)</span><span class="bottom">dt</span></span></span>
-            introduce un término proporcional a <span class="inline-equation"><span class="frac frac-inline"><span class="top">F</span><span class="bottom">V</span></span></span> que actúa como dilución de la concentración, incluso sin efluente.
+            <strong>Entrada&nbsp;/&nbsp;Salida</strong>: en lote no hay flujos. En lote alimentado solo hay entrada estéril. En continuo entran y salen caudales iguales.
           </p>
           <p>
-            <strong>Entrada&nbsp;/&nbsp;Salida</strong>: en lote no hay flujos; en lote alimentado solo hay entrada estéril; en continuo entran y salen caudales iguales.
-          </p>
-          <p>
-            <strong>Generación</strong>: actividad biológica — crecimiento, consumo de sustrato y síntesis de metabolitos. La forma cinética de este término es lo que distingue cada modelo.
+            <strong>Generación</strong>: actividad biológica: crecimiento, consumo de sustrato y síntesis de metabolitos. La forma cinética de este término es lo que distingue cada modelo.
           </p>
         </article>
 
@@ -702,7 +682,7 @@
             <strong class="inline-math">&alpha;</strong>
             <span class="inline-equation">(<span class="frac frac-inline"><span class="top">g<sub>P</sub></span><span class="bottom">g<sub>X</sub></span></span>)</span>
             &mdash; coeficiente asociado al crecimiento.
-            El producto se forma en proporción a <span class="inline-math">&mu;</span>; si las células dejan de crecer (<span class="inline-math">&mu; = 0</span>), este término desaparece.<br><br>
+            El producto se forma en proporción a <span class="inline-math">&mu;</span>. Si las células dejan de crecer (<span class="inline-math">&mu; = 0</span>), este término desaparece.<br><br>
             <strong class="inline-math">&beta;</strong>
             <span class="inline-equation">(<span class="frac frac-inline"><span class="top">g<sub>P</sub></span><span class="bottom">g<sub>X</sub> &middot; h</span></span>)</span>
             &mdash; coeficiente no asociado al crecimiento. Las células siguen produciendo aunque estén en reposo (p.&nbsp;ej. metabolitos de mantenimiento).<br><br>
@@ -712,7 +692,7 @@
             <div class="balance-row">
               <span class="balance-mode">Lote</span>
               <span class="balance-eq"><span class="frac frac-inline"><span class="top">dP</span><span class="bottom">dt</span></span> = q<sub>p</sub>X</span>
-              <span class="balance-note">El producto solo se acumula; no hay salida.</span>
+              <span class="balance-note">El producto solo se acumula. No hay salida.</span>
             </div>
             <div class="balance-row">
               <span class="balance-mode">Lote alimentado</span>
@@ -738,7 +718,7 @@
             <div class="balance-row">
               <span class="balance-mode">Lote</span>
               <span class="balance-eq"><span class="frac frac-inline"><span class="top">dV</span><span class="bottom">dt</span></span> = 0</span>
-              <span class="balance-note">No entra ni sale líquido. <span class="inline-math">V = V<sub>0</sub></span> durante toda la operación; no existe dilución por expansión.</span>
+              <span class="balance-note">No entra ni sale líquido. <span class="inline-math">V = V<sub>0</sub></span> durante toda la operación. No existe dilución por expansión.</span>
             </div>
             <div class="balance-row">
               <span class="balance-mode">Lote alimentado</span>
@@ -746,7 +726,7 @@
               <span class="balance-note">
                 El volumen crece desde <span class="inline-math">V<sub>0</sub></span> (volumen inicial de operación). Si se activa el límite de reactor,
                 la alimentación se corta automáticamente cuando <span class="inline-math">V = V<sub>max</sub></span> (capacidad física máxima).
-                Se requiere <span class="inline-math">V<sub>0</sub> &le; V<sub>max</sub></span>; la simulación lo impone.
+                Se requiere <span class="inline-math">V<sub>0</sub> &le; V<sub>max</sub></span>. La simulación lo impone.
               </span>
             </div>
             <div class="balance-row">
@@ -765,21 +745,8 @@
         <!-- ¿Qué significa la simulación? -->
         <article class="teaching-card">
           <h3>¿Qué significa la simulación?</h3>
-          <p>
-            El sistema de ecuaciones diferenciales acopladas no tiene solución analítica cerrada cuando <span class="inline-math">&mu;</span> depende de <span class="inline-math">S</span> de forma no lineal.
-            La app parte de las condiciones iniciales
-            <span class="inline-math">X<sub>0</sub></span>, <span class="inline-math">S<sub>0</sub></span> y <span class="inline-math">P<sub>0</sub></span>
-            y avanza el sistema discretizado en pequeños pasos <span class="inline-math">&Delta;t</span>.
-          </p>
-          <p>
-            En cada paso:
-            (1)&nbsp;calcula <span class="inline-math">&mu;</span> a partir del <span class="inline-math">S</span> y <span class="inline-math">P</span> actuales,
-            (2)&nbsp;evalúa simultáneamente
-            <span class="inline-equation"><span class="frac frac-inline"><span class="top">dX</span><span class="bottom">dt</span></span></span>,
-            <span class="inline-equation"><span class="frac frac-inline"><span class="top">dS</span><span class="bottom">dt</span></span></span> y
-            <span class="inline-equation"><span class="frac frac-inline"><span class="top">dP</span><span class="bottom">dt</span></span></span>,
-            y (3)&nbsp;actualiza el estado del cultivo. El resultado es la trayectoria numérica <span class="inline-math">X(t)</span>, <span class="inline-math">S(t)</span>, <span class="inline-math">P(t)</span> — y <span class="inline-math">V(t)</span> en lote alimentado.
-          </p>
+          <p>La app integra los balances desde las condiciones iniciales para calcular X(t), S(t) y P(t).</p>
+          <p>En cada paso se calcula μ, se evalúan los balances y se actualiza el estado del cultivo.</p>
           <p>
             Cambiar un parámetro modifica la pendiente local del sistema en cada punto: por eso todas las curvas responden simultáneamente al mover un control.
           </p>
@@ -788,11 +755,7 @@
         <!-- RK4 -->
         <article class="teaching-card">
           <h3>Integración numérica: Runge-Kutta de 4.º orden</h3>
-          <p>
-            El método de Euler usa una sola pendiente por intervalo: sencillo, pero el error se acumula en
-            <span class="inline-math">O(&Delta;t<sup>2</sup>)</span>.
-            Runge-Kutta de cuarto orden evalúa <strong>cuatro pendientes</strong> dentro del mismo intervalo y las combina con pesos óptimos:
-          </p>
+          <p>Euler usa una pendiente por paso. Runge-Kutta de cuarto orden combina cuatro pendientes para reducir el error.</p>
           <div class="rk-block">
             <div>k<sub>1</sub> = &Delta;t &middot; f(t<sub>n</sub>,&thinsp; y<sub>n</sub>) &nbsp;&mdash;&nbsp; pendiente al inicio</div>
             <div>k<sub>2</sub> = &Delta;t &middot; f(t<sub>n</sub> + &Delta;t/2,&thinsp; y<sub>n</sub> + k<sub>1</sub>/2) &nbsp;&mdash;&nbsp; primer punto medio</div>
@@ -803,11 +766,7 @@
             y<sub>n+1</sub> = y<sub>n</sub> +
             <span class="frac"><span class="top">k<sub>1</sub> + 2k<sub>2</sub> + 2k<sub>3</sub> + k<sub>4</sub></span><span class="bottom">6</span></span>
           </div>
-          <p>
-            El vector de estado <span class="inline-math">y = [X, S, P]</span> (más <span class="inline-math">V</span> en lote alimentado) avanza con error global de
-            <span class="inline-math">O(&Delta;t<sup>4</sup>)</span>: cuatro órdenes de magnitud mejor que Euler por cada reducción a la mitad de <span class="inline-math">&Delta;t</span>.
-            Por eso se pueden usar pasos de <span class="inline-math">&Delta;t = 0.05</span>&nbsp;h sin que las curvas diverjan.
-          </p>
+          <p>El método RK4 tiene error global de orden Δt⁴. Reduce el paso para comprobar la convergencia.</p>
         </article>
 
       </section><!-- /teaching-panel -->
@@ -823,7 +782,7 @@
   <footer class="sig">
     <div class="sig-inner">
       <div class="sig-main">
-        <div>
+        <div class="sig-author">
           <p class="sig-person">Emiliano Balderas Ramírez</p>
           <p class="sig-role">Bioengineer · PhD candidate<br>Instituto de Biotecnología, UNAM</p>
           <ul class="sig-social">
@@ -834,21 +793,23 @@
         </div>
         <div class="sig-stage" data-sig-pending aria-hidden="true"></div>
       </div>
-      <nav class="sig-links" aria-label="Related software and project links">
-        <ul>
-          <li><a href="https://hostcell.app/" target="_blank" rel="noopener noreferrer">HostCell Lab Suite</a></li>
+      <nav class="sig-links" aria-label="Suite and project links">
+        <div class="sig-suite">
+          <a href="https://hostcell.app/" target="_blank" rel="noopener noreferrer"><span class="sig-suite-full">HostCell Lab Suite</span><span class="sig-suite-short">HostCell</span></a>
+          <details class="sig-apps" data-hc-apps><summary>Apps</summary><ul>
           <li><a href="https://ebalderasr.github.io/Clonalyzer-2/" target="_blank" rel="noopener noreferrer">Clonalyzer</a></li>
           <li><a href="https://ebalderasr.github.io/ysi-processor/" target="_blank" rel="noopener noreferrer">YSI Processor</a></li>
           <li><a href="https://ebalderasr.github.io/flowjo-sweetspot-web/" target="_blank" rel="noopener noreferrer">FlowJo Sweetspot</a></li>
           <li><a href="https://ebalderasr.github.io/PulseGrowth/" target="_blank" rel="noopener noreferrer">PulseGrowth</a></li>
           <li><a href="https://ebalderasr.github.io/CellSplit/" target="_blank" rel="noopener noreferrer">CellSplit</a></li>
           <li><a href="https://ebalderasr.github.io/BioReact-Lite/" target="_blank" rel="noopener noreferrer">BioReact Lite</a></li>
-        </ul>
-        <ul>
-          <li>Microbial Kinetics Lab</li>
-          <li><a href="https://github.com/ebalderasr/MicrobialKineticsLab" target="_blank" rel="noopener noreferrer">Source code</a></li>
-          <li><a href="https://github.com/ebalderasr/MicrobialKineticsLab/issues" target="_blank" rel="noopener noreferrer">Report an issue</a></li>
-
+          </ul></details>
+        </div>
+        <ul class="sig-project">
+          <li class="sig-language"></li>
+          <li><a href="https://github.com/ebalderasr/MicrobialKineticsLab" target="_blank" rel="noopener noreferrer" aria-label="Source code">Code</a></li>
+          <li><a href="https://github.com/ebalderasr/MicrobialKineticsLab/issues" target="_blank" rel="noopener noreferrer" aria-label="Report an issue">Issues</a></li>
+          <li><a href="https://github.com/ebalderasr/MicrobialKineticsLab/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a></li>
           <li class="sig-cite"><button type="button" aria-expanded="false" aria-controls="sig-citation" data-sig-cite>Cite</button></li>
         </ul>
       </nav>
@@ -868,11 +829,11 @@
 
 <dialog id="hc-about" class="md-modal intro-modal" aria-labelledby="hc-about-title">
  <div class="md-modal-header"><h2 id="hc-about-title">Microbial Kinetics Lab</h2><button type="button" class="icon-btn" data-hc-close aria-label="Close">×</button></div>
- <div class="md-modal-body"><p class="intro-lead">Microbial Kinetics Lab: Explore growth models and cultivation modes</p></div>
- <div class="md-modal-footer"><button type="button" class="btn-md-outlined" data-hc-close>Close</button><button type="button" class="btn-md-primary" data-hc-dialog="hc-how">How it works</button></div></dialog>
+ <div class="md-modal-body"><p class="intro-lead">Simula el crecimiento microbiano en distintos modos de cultivo.</p></div>
+ <div class="md-modal-footer"><button type="button" class="btn-md-outlined" data-hc-close>Cerrar</button><button type="button" class="btn-md-primary" data-hc-dialog="hc-how">How it works</button></div></dialog>
 <dialog id="hc-how" class="md-modal intro-modal" aria-labelledby="hc-how-title">
- <div class="md-modal-header"><h2 id="hc-how-title">Microbial Kinetics Lab · Method</h2><button type="button" class="icon-btn" data-hc-close aria-label="Close">×</button></div>
- <div class="md-modal-body"><p>Microbial growth models</p></div>
- <div class="md-modal-footer"><button type="button" class="btn-md-outlined" data-hc-close>Close</button></div></dialog>
+ <div class="md-modal-header"><h2 id="hc-how-title">Cómo funciona</h2><button type="button" class="icon-btn" data-hc-close aria-label="Close">×</button></div>
+ <div class="md-modal-body"><p class="intro-lead">Elige un modelo y un modo de cultivo. Ajusta los parámetros y revisa las curvas y los balances.</p></div>
+ <div class="md-modal-footer"><button type="button" class="btn-md-outlined" data-hc-close>Cerrar</button></div></dialog>
 </body>
 </html>
