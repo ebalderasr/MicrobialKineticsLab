@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <title>Microbial Kinetics Lab</title>
+  <desc>Una célula hexagonal abierta con una curva de saturación para el crecimiento microbiano.</desc>
+  <g stroke="#1a73e8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M104 40 64 16 22 40V88L64 112 104 88" stroke-width="9"/>
+    <path d="M42 88C44 55 54 45 85 45" stroke-width="5.5"/>
+  </g>
+</svg>
